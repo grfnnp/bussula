@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bússola</title>
+<meta name="theme-color" content="#0D131E">
+<meta name="description" content="Organização pessoal: hábitos, agenda, projetos, metas e evolução.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>
+  // Aplica o tema antes de desenhar a página (padrão: escuro)
+  try { const t = localStorage.getItem('bussola.tema') || 'escuro';
+    if (t === 'escuro') document.documentElement.dataset.theme = 'dark';
+    else if (t === 'claro') document.documentElement.dataset.theme = 'light';
+    else delete document.documentElement.dataset.theme; } catch (e) {}
+</script>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="var(--accent)" stroke-width="1.4"/><circle cx="16" cy="16" r="10.5" fill="none" stroke="var(--line)" stroke-width="1"/><path d="M16 5.5 L19 16 L16 26.5 L13 16 Z" fill="var(--accent)"/><path d="M16 16 L19 16 L16 26.5 Z" fill="var(--military)"/><circle cx="16" cy="16" r="1.5" fill="var(--bg)"/></svg>
+      <b>Bússola</b>
+    </div>
+    <nav id="sideNav" aria-label="Seções"></nav>
+    <div class="side-foot"><a class="sync" id="syncSide" href="#ajustes"><i></i><span>Neste aparelho</span></a></div>
+  </aside>
+  <main><div class="wrap" id="view"></div></main>
+</div>
+<nav class="bottom" id="bottomNav" aria-label="Seções principais"></nav>
+<dialog id="dlg"><form id="dlgForm" method="dialog"></form></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="tarot.js"></script>
+<script src="app.js"></script>
+<script>
+  if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+</script>
+</body>
+</html>
